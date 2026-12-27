@@ -122,15 +122,18 @@ const arc = (len, h0, h, n = 8, waves = 1) => { const pts = []; for (let i = 0; 
   ['Flat Rail', [[0, 0.36], [13, 0.36]], {}],
   ['Down Rail', [[0, 0.6], [14, 0.3]], { ramp: 0.5 }],
   ['Flat Down', [[0, 0.6], [4.5, 1.0], [13, 0.3]], { ramp: 0.5 }],
+  ['Shoot-Out Rail', [[0, 0.3], [5, 0.9], [9.5, 2.1]], { ramp: 0.4 }],
   ['Round Bar', [[0, 0.4], [14, 0.4]], { kind: 'tube', w: 0.2 }],
   ['Kink Rail', [[0, 0.6], [5, 0.4], [9, 0.9], [15, 0.3]], { ramp: 0.5 }],
   ['Rainbow', arc(11, 0.45, 0.9), { ramp: 0.5 }],
   ['Pole Jam', [[0, 0.3], [6.5, 1.5]], { ramp: 0.4 }],
   ['Down Flat Down', [[0, 1.0], [5, 0.7], [10, 1.1], [16, 0.25]], { ramp: 0.9 }],
+  ['Flat Up Rail', [[0, 0.4], [7, 0.4], [12, 2.0]], { ramp: 0.45 }],
   ['Tube', [[0, 0.55], [13, 0.4]], { kind: 'tube', w: 0.44, ramp: 0.5 }],
   ['bonk', 'Bonk Barrel'],
   ['Double Kink', [[0, 1.0], [4, 1.3], [7.5, 0.7], [11.5, 1.0], [15, 0.2]], { ramp: 0.9 }],
   ['A-Frame', [[0, 0.3], [5, 1.3], [8, 1.5], [13, 0.3]], { ramp: 0.4 }],
+  ['Launch Tube', [[0, 0.3], [6, 1.2], [11, 2.8]], { kind: 'tube', w: 0.36, ramp: 0.4 }],
   ['Long Rail', [[0, 0.5], [26, 0.45]], { ramp: 0.5 }],
   ['Wave Rail', arc(16, 0.45, 0.7, 14, 2), { ramp: 0.5 }],
   ['Gap To Rail', [[0, 0.7], [13, 0.4]], { ramp: 1.0, gap: 2.6, v: 14 }],
@@ -138,9 +141,10 @@ const arc = (len, h0, h, n = 8, waves = 1) => { const pts = []; for (let i = 0; 
   ['Close-Out Rail', [[0, 1.3], [12, 1.1]], { ramp: 1.2, v: 14 }],
   ['Triple Kink', [[0, 1.3], [3.5, 1.5], [6.5, 0.9], [10, 1.1], [13, 0.5], [16.5, 0.7], [19.5, 0.15]], { ramp: 1.2, v: 14 }],
   ['bonk', 'Pole Bonk'],
+  ['Big Shoot-Out', [[0, 0.3], [7, 1.3], [13, 3.2]], { ramp: 0.4, v: 14 }],
   ['Mega Rainbow', arc(16, 0.5, 1.6, 12), { ramp: 0.6 }],
   ['Finish Rail', [[0, 0.7], [22, 0.3]], { ramp: 0.6 }],
-].forEach((d, i) => { const s = 70 + i * 58; if (d[0] === 'bonk') addBonk(d[1], J, s, CL[i % 5]); else addRail(d[0], J, s, d[1], { color: CL[i % 5], ...d[2] }); });
+].forEach((d, i) => { const s = 70 + i * 50; if (d[0] === 'bonk') addBonk(d[1], J, s, CL[i % 5]); else addRail(d[0], J, s, d[1], { color: CL[i % 5], ...d[2] }); });
 
 // Line 2: box line. Wide, easy to ride on, good for presses and slides.
 [
@@ -152,6 +156,7 @@ const arc = (len, h0, h, n = 8, waves = 1) => { const pts = []; for (let i = 0; 
   ['Picnic Table', [[0, 0.85], [4.5, 0.85]], { w: 1.7, ramp: 0.8 }],
   ['Down Box', [[0, 0.7], [12, 0.3]], { w: 1.0, ramp: 0.6 }],
   ['Flat Down Box', [[0, 0.7], [5, 1.0], [13, 0.3]], { w: 1.0, ramp: 0.6 }],
+  ['Launch Box', [[0, 0.02], [2, 0.45], [6, 0.9], [10.5, 2.2]], { w: 1.2, rideOn: true }],
   ['Skinny Box', [[0, 0.02], [1.6, 0.4], [16, 0.4]], { w: 0.5, rideOn: true }],
   ['Stair Box', [[0, 1.0], [4, 1.2], [5, 0.75], [9, 0.9], [10, 0.4], [14, 0.5]], { w: 1.0, ramp: 0.9 }],
   ['Rainbow Box', arc(12, 0.4, 0.9), { w: 0.9, ramp: 0.5 }],
@@ -160,13 +165,14 @@ const arc = (len, h0, h, n = 8, waves = 1) => { const pts = []; for (let i = 0; 
   ['Kinked Box', [[0, 0.02], [2, 0.5], [7, 0.9], [12, 0.4], [17, 0.6]], { w: 1.0, rideOn: true }],
   ['Gap Box', [[0, 0.02], [1.6, 0.5], [6, 0.6]], { w: 1.2, rideOn: true, second: [[9.5, 0.55], [16, 0.45]] }],
   ['Up Down Box', [[0, 0.02], [2, 0.45], [7, 1.3], [12.5, 0.35]], { w: 1.1, rideOn: true }],
+  ['Shoot-Out Box', [[0, 0.02], [2, 0.45], [8, 0.6], [13, 2.4]], { w: 1.0, rideOn: true }],
   ['Fat Tube', [[0, 0.6], [14, 0.4]], { kind: 'tube', w: 0.7, ramp: 0.6 }],
   ['Mailbox', [[0, 1.05], [9, 0.95]], { w: 0.4, ramp: 1.0 }],
   ['Flat Bar', [[0, 0.45], [15, 0.4]], { kind: 'rail', w: 0.32, ramp: 0.45 }],
   ['Dance Floor 2', [[0, 0.02], [1.8, 0.5], [15, 0.5]], { w: 3.4, rideOn: true }],
   ['Last Box', [[0, 0.02], [1.6, 0.42], [14, 0.42]], { w: 1.2, rideOn: true }],
 ].forEach((d, i) => {
-  const s = 99 + i * 58, col = CL[(i + 2) % 5];
+  const s = 95 + i * 53, col = CL[(i + 2) % 5];
   if (d[0] === 'bonk') { addBonk(d[1], BX, s, col); return; }
   const o = { kind: 'box', color: col, ...d[2] };
   addRail(d[0], BX, s, d[1], o);

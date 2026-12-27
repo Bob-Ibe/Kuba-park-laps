@@ -218,7 +218,7 @@ function stepRail(dt) {
   r.cur = pr || r.pre;
   const pop = crouchLogic(dt, ty);
   if (pop) { sfx('pop'); exitRail(pop * 0.85); return; }
-  if (r.u >= f.len) { exitRail(2.6); return; }
+  if (r.u >= f.len) { exitRail(3.1); return; }
   railPoint(f, r.u, R.p);
 }
 
@@ -254,7 +254,7 @@ function stepAir(dt) {
     if (!(a.wantSec % 2 === 1 && sec % 2 === 0 && d === 1)) { a.wantSec = sec; a.want = SLIDES[sec]; }
   } else if (Math.hypot(input.tx, input.ty) < 0.3) a.wantSec = null;
   // spin, flip
-  const boost = a.fromRail ? 1.35 : 1;
+  const boost = a.fromRail ? 1.45 : target ? 1.3 : 1;   // spins onto and off rails turn faster
   const sTarget = input.steer * SPIN * boost;
   a.spinRate += (sTarget - a.spinRate) * (1 - Math.exp(-(Math.abs(input.steer) > 0.2 ? 14 : 9) * dt));
   if (Math.abs(input.steer) > 0.3) a.usedSpin = true;
@@ -267,6 +267,9 @@ function stepAir(dt) {
     // turn the board to the chosen position
     const tot = a.base + a.spin, goal = sideK(tot, a.want) * 90;
     a.spin += clamp(goal - tot, -620 * dt, 620 * dt); a.spinRate = 0;
+  } else if (target && !a.fromRail && Math.abs(input.steer) < 0.3 && Math.abs(a.base + a.spin) > 45) {
+    // spin key released before a rail: settle on the nearest quarter turn
+    const tot = a.base + a.spin; a.spin += clamp(Math.round(tot / 90) * 90 - tot, -620 * dt, 620 * dt); a.spinRate = 0;
   } else a.spin = clamp(a.spin + a.spinRate * dt, -1300, 1300);
   const fTarget = a.t > 0.08 ? input.flip * FLIP : 0;
   a.flipRate += (fTarget - a.flipRate) * (1 - Math.exp(-(Math.abs(input.flip) > 0.2 ? 12 : 7) * dt));
@@ -485,6 +488,7 @@ function updateHUD(dt) {
 // ---------- intro: an arrow over the rider, "Player 1" glitches into "Kuba", then the lap starts ----------
 const tag = document.createElement('div'); tag.id = 'tag'; tag.innerHTML = '<b></b><i></i>'; document.body.appendChild(tag);
 const tagName = tag.firstElementChild; let introT = 0, introCue = 0;
+const NAME = 'KUBA HRONES';
 const GL = '#/\\_<>01X%&*';
 function scramble(from, to, k, seed) {
   const n = Math.round(from.length + (to.length - from.length) * k); let out = '';
@@ -498,9 +502,9 @@ function updateIntro(dt) {
   introT += dt; const t = introT, fr = Math.floor(t * 22);
   let txt, gl = false, op = 1, cue = 0;
   if (t < 1.3) { txt = 'PLAYER 1'; op = Math.min(1, t / 0.18); }
-  else if (t < 1.85) { txt = scramble('PLAYER 1', 'KUBA', (t - 1.3) / 0.55, fr); gl = true; cue = 1; }
-  else if (t < 3.0) { txt = 'KUBA'; cue = 2; }
-  else if (t < 3.45) { txt = scramble('KUBA', '', (t - 3.0) / 0.45 * 0.8, fr); gl = true; op = fr % 3 === 0 ? 0.25 : 1; cue = 3; }
+  else if (t < 1.85) { txt = scramble('PLAYER 1', NAME, (t - 1.3) / 0.55, fr); gl = true; cue = 1; }
+  else if (t < 3.0) { txt = NAME; cue = 2; }
+  else if (t < 3.45) { txt = scramble(NAME, '', (t - 3.0) / 0.45 * 0.8, fr); gl = true; op = fr % 3 === 0 ? 0.25 : 1; cue = 3; }
   else { endIntro(); sfx('pop'); return; }
   if (cue !== introCue) { introCue = cue; sfx(cue === 2 ? 'trick' : 'ui'); }
   if (tagName.textContent !== txt) tagName.textContent = txt;

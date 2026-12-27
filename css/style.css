@@ -130,7 +130,7 @@ body.menu .stick { display: none !important; }
 /* intro tag over the rider */
 #tag { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; display: none; transform: translate(-50%, -100%); text-align: center; }
 #tag b { display: block; padding: 7px 16px 6px; background: var(--navy, #0b1830); color: #fff; font-weight: 800; font-size: 22px; letter-spacing: .14em; white-space: nowrap; transform: skewX(-10deg); min-width: 40px; min-height: 26px; }
-#tag.kuba b { background: var(--yellow, #ffd23f); color: var(--navy, #0b1830); font-size: 30px; }
+#tag.kuba b { background: var(--yellow, #ffd23f); color: var(--navy, #0b1830); font-size: 26px; }
 #tag i { display: block; width: 0; height: 0; margin: 7px auto 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 17px solid var(--yellow, #ffd23f); animation: tagBob .5s ease-in-out infinite alternate; }
 #tag.glitch b { animation: tagGlitch .1s steps(1) infinite; text-shadow: 3px 0 #ff5a4d, -3px 0 #19c3ff; }
 #tag.glitch i { border-top-color: #ff5a4d; }
