@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KUBA: PARK LAPS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1830">
+<meta name="description" content="A snowboard park game. Five lines, one park, endless laps.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b1830%27/%3E%3Cpath d=%27M5 22l22-10%27 stroke=%27%23ffd23f%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+</head>
+<body class="menu">
+<canvas id="c"></canvas>
+<div id="vignette"></div>
+<div id="touch">
+  <div class="stick" id="stL"><i></i><span>STEER</span></div>
+  <div class="stick" id="stR"><i></i><span>TRICK</span></div>
+</div>
+
+<div id="hud">
+  <div id="score">
+    <div><span>RUN</span><b id="runScore">0</b></div>
+    <div class="small"><span>BEST</span><b id="bestScore">0</b></div>
+  </div>
+  <div id="feature"></div>
+  <div id="btns">
+    <button id="bRespawn" aria-label="Respawn at last feature"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4" /></svg><em>Respawn</em></button>
+    <button id="bRestart" aria-label="Restart from the top"><svg viewBox="0 0 24 24"><path d="M5 5h14M12 20V9M7 13l5-5 5 5" /></svg><em>Top</em></button>
+    <button id="bMute" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6l-5 4z" /><path class="wave" d="M16 9c1.5 1.5 1.5 4.500 0 6" /><path class="x" d="M16 9l5 6M21 9l-5 6" /></svg></button>
+    <button id="bHelp" aria-label="Controls">?</button>
+  </div>
+  <div id="speed"><b id="kmh">0</b><span>km/h</span></div>
+  <div id="trick"><div id="trickName"></div><div id="trickPts"></div></div>
+  <div id="combo"><b id="comboMult">x1</b><span id="comboPts">0</span><div id="comboBar"><i></i></div></div>
+  <div id="pop"><i></i></div>
+</div>
+
+<section id="start" class="screen">
+  <div class="panel">
+    <p class="kicker">Five lines. One park. Endless laps.</p>
+    <h1>KUBA<span>:</span> <em>PARK LAPS</em></h1>
+    <div class="actions">
+      <button id="bPlay" class="primary">Play</button>
+      <button id="bHow" class="ghost">All controls</button>
+    </div>
+    <div class="hints">
+      <div class="col kb">
+        <h3>Keyboard</h3>
+        <p><kbd>A</kbd><kbd>D</kbd> steer, spin in the air</p>
+        <p><kbd>W</kbd><kbd>S</kbd> backflip, frontflip. <kbd>S</kbd> on snow brakes</p>
+        <p><kbd>&darr;</kbd> hold to crouch, release to pop</p>
+        <p><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&rarr;</kbd><kbd>&darr;</kbd> grabs in the air</p>
+        <p>Over a rail: <kbd>&larr;</kbd> back board, <kbd>&rarr;</kbd> front board, <kbd>&darr;</kbd> back lip, <kbd>&uarr;</kbd> front lip</p>
+        <p>Two arrows: <kbd>&darr;</kbd><kbd>&larr;</kbd> back tail, <kbd>&darr;</kbd><kbd>&rarr;</kbd> front tail, <kbd>&uarr;</kbd><kbd>&larr;</kbd> back nose, <kbd>&uarr;</kbd><kbd>&rarr;</kbd> front nose</p>
+        <p><kbd>R</kbd> respawn, <kbd>Enter</kbd> restart</p>
+      </div>
+      <div class="col tc">
+        <h3>Touch</h3>
+        <p><b>Left thumb</b> steer, spin, flip</p>
+        <p><b>Right thumb</b> is the trick stick</p>
+        <p>Drag down, flick up to pop</p>
+        <p>Hold a direction in the air to grab</p>
+        <p>Over a rail: left back board, right front board, down back lip, diagonals for tail and nose</p>
+      </div>
+      <div class="col gp">
+        <h3>Gamepad</h3>
+        <p><b>Left stick</b> steer, spin, flip</p>
+        <p><b>Right stick</b> is the trick stick</p>
+        <p>Down then up to pop, directions to grab</p>
+        <p>Over a rail: left back board, right front board, down back lip, diagonals for tail and nose</p>
+        <p><b>Y</b> respawn, <b>Start</b> restart</p>
+      </div>
+    </div>
+    <p class="foot">Made for Kuba. Pick a line at the top. From left to right: rails, boxes, kickers, the pro line and the pipe line.</p>
+  </div>
+</section>
+
+<section id="help" class="screen hidden">
+  <div class="panel wide">
+    <button id="bCloseHelp" class="close" aria-label="Close">&times;</button>
+    <h2>Controls</h2>
+    <div class="hints full">
+      <div class="col">
+        <h3>Keyboard</h3>
+        <p><kbd>A</kbd><kbd>D</kbd> steer on snow, spin in the air</p>
+        <p><kbd>W</kbd> backflip, <kbd>S</kbd> frontflip in the air</p>
+        <p><kbd>S</kbd> on snow is the brake</p>
+        <p><kbd>&darr;</kbd> hold to crouch, release to pop. Longer hold, bigger pop</p>
+        <p>Arrow keys in the air are grabs</p>
+        <p>Jumping onto a rail, the arrow keys set the board: left back board, right front board, down back lip, up front lip. Diagonals: down-left back tail, down-right front tail, up-left back nose, up-right front nose. Spin with A / D first for a 270 in. On the rail, up or down shifts to nose or tail (blunt, noseblunt)</p>
+        <p><kbd>R</kbd> respawn at the last feature</p>
+        <p><kbd>Enter</kbd> restart from the top</p>
+      </div>
+      <div class="col">
+        <h3>Touch</h3>
+        <p><b>Left thumb</b>: steer, spin left and right. Pull back for a backflip, push up for a frontflip. Pull back on snow to brake</p>
+        <p><b>Right thumb</b>: trick stick. Drag down to crouch, flick up or let go to pop</p>
+        <p>In the air, hold the trick stick in a direction to grab</p>
+        <p>Jumping onto a rail, the trick stick sets the board: left back board, right front board, down back lip, up front lip. Diagonals: down-left back tail, down-right front tail, up-left back nose, up-right front nose. Spin with A / D first for a 270 in. On the rail, up or down shifts to nose or tail (blunt, noseblunt)</p>
+        <p>Buttons up top: respawn, back to the top, sound</p>
+      </div>
+      <div class="col">
+        <h3>Gamepad</h3>
+        <p><b>Left stick</b>: steer, spin, flip (back is backflip)</p>
+        <p><b>Right stick</b>: trick stick. Down then up to pop, directions in the air to grab</p>
+        <p><b>Y</b> or triangle: respawn. <b>Start</b>: restart</p>
+      </div>
+    </div>
+    <div class="hints full two">
+      <div class="col">
+        <h3>Grabs (trick stick)</h3>
+        <p class="grid"><span>Up</span><b>Nose</b><span>Down</span><b>Tail</b><span>Right</span><b>Indy</b><span>Left</span><b>Melon</b><span>Up + right</span><b>Mute</b><span>Down + left</span><b>Stalefish</b><span>Up + left</span><b>Method</b></p>
+      </div>
+      <div class="col">
+        <h3>Rails and boxes</h3>
+        <p>Pop and land on a rail to lock in. Boxes with a ramp you can simply ride onto</p>
+        <p>Your board angle when you land picks the slide: straight is a 50-50, a quarter turn is a boardslide or lipslide, more spin is a 270 in</p>
+        <p>On the rail: trick stick up puts you on the nose, down on the tail. Sideways on the tail is a blunt</p>
+        <p>Hold left or right as you leave the rail to spin out: 270 out and more</p>
+        <p>Land straight or switch. Sideways landings end in a bail. Chain tricks for a bigger multiplier</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="done" class="screen hidden">
+  <div class="panel small">
+    <p class="kicker" id="doneNote">Run complete</p>
+    <h2 id="doneScore">0</h2>
+    <p class="bestline">Best <b id="doneBest">0</b></p>
+    <div class="actions"><button id="bLift" class="primary">Take the lift</button></div>
+  </div>
+</section>
+<div id="fade"></div>
+<noscript>This game needs JavaScript.</noscript>
+<script>
+// show a readable message when something breaks, so a dead screen never goes unexplained
+window.addEventListener('error', function (e) {
+  if (document.getElementById('errBox')) return;
+  var m = document.createElement('div'); m.id = 'errBox';
+  m.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 14px;border-radius:10px;background:#0b1830;color:#fff;font:600 14px/1.4 system-ui,sans-serif;border:2px solid #ff5a4d';
+  m.textContent = 'Something went wrong: ' + (e.message || 'unknown error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '');
+  document.body.appendChild(m);
+});
+</script>
+<script src="js/game.bundle.js"></script>
+</body>
+</html>
